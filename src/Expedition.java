@@ -132,4 +132,11 @@ public class Expedition {
 
         return "MOVED";
     }
+    public int getEnergy() {
+        return energy;
+    }
+
+    public int getScore() {
+        return 100 * collectedRelics + 5 * energy;
+    }
 }
