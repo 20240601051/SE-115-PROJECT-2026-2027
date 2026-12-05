@@ -16,7 +16,35 @@ public class Main {
             if (choice.equals("1")) {
                 Expedition game = new Expedition();
                 game.startNewGame(5, 7);
+                System.out.println("Collect 3 relics (R), then reach the exit (X).");
+                System.out.println("H = hazard, C = supply cache, @ = player.");
                 System.out.println(game.renderMap());
+
+                while (true) {
+                    System.out.println("Energy: " + game.getEnergy());
+                    System.out.print("Move (U/D/L/R): ");
+
+                    if (!sc.hasNextLine()) {
+                        return;
+                    }
+
+                    String direction = sc.nextLine().trim();
+                    String result = game.move(direction);
+
+                    if (result.equals("BLOCKED")) {
+                        System.out.println("That move is outside the map.");
+                    } else if (result.equals("INVALID_COMMAND")) {
+                        System.out.println("Enter U, D, L or R.");
+                    } else {
+                        System.out.println(game.renderMap());
+
+                        if (!result.equals("MOVED")) {
+                            System.out.println("Outcome: " + result);
+                            System.out.println("Score: " + game.getScore());
+                            break;
+                        }
+                    }
+                }
 
             } else if (choice.equals("2")) {
                 System.out.println("Exit selected. Good game!");

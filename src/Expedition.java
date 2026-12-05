@@ -65,6 +65,30 @@ public class Expedition {
 
         return true;
     }
+    public String renderMap() {
+        StringBuilder output = new StringBuilder();
+
+        for (int r = 0; r < map.length; r++) {
+            if (r > 0) {
+                output.append('\n');
+            }
+
+            for (int c = 0; c < map[r].length; c++) {
+                if (c > 0) {
+                    output.append(' ');
+                }
+
+                // Display the player without changing the map.
+                if (r == row && c == column) {
+                    output.append('@');
+                } else {
+                    output.append(map[r][c]);
+                }
+            }
+        }
+
+        return output.toString();
+    }
     public String move(String direction) {
         if (!"ACTIVE".equals(status)) {
             return "NOT_ACTIVE";
