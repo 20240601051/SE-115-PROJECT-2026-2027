@@ -65,29 +65,71 @@ public class Expedition {
 
         return true;
     }
-    public String renderMap() {
-        StringBuilder output = new StringBuilder();
+    public String move(String direction) {
+        if (!"ACTIVE".equals(status)) {
+            return "NOT_ACTIVE";
+        }
 
-        for (int r = 0; r < map.length; r++) {
-            if (r > 0) {
-                output.append('\n');
-            }
+        if (direction == null) {
+            return "INVALID_COMMAND";
+        }
 
-            for (int c = 0; c < map[r].length; c++) {
-                if (c > 0) {
-                    output.append(' ');
-                }
+        int nextRow = row;
+        int nextColumn = column;
 
-                // Display the player without changing the map.
-                if (r == row && c == column) {
-                    output.append('@');
-                } else {
-                    output.append(map[r][c]);
-                }
+        switch (direction) {
+            case "U" -> nextRow--;
+            case "D" -> nextRow++;
+            case "L" -> nextColumn--;
+            case "R" -> nextColumn++;
+            default -> {
+                return "INVALID_COMMAND";
             }
         }
 
-        return output.toString();
+        // Check the destination before updating the player.
+        if (nextRow < 0 || nextRow >= map.length
+                || nextColumn < 0 || nextColumn >= map[0].length) {
+            return "BLOCKED";
+        }
+
+        row = nextRow;
+        column = nextColumn;
+        moves++;
+        energy--;
+
+        // Pay the movement cost before applying the tile effect.
+        if (energy == 0) {
+            status = "DEFEAT";
+            return status;
+        }
+
+        char tile = map[row][column];
+
+        if (tile == 'R') {
+            collectedRelics++;
+            map[row][column] = '.';
+        } else if (tile == 'H') {
+            energy = Math.max(0, energy - 2);
+        } else if (tile == 'C') {
+            energy = Math.min(maxEnergy, energy + 5);
+            map[row][column] = '.';
+        }
+
+        if (energy == 0) {
+            status = "DEFEAT";
+            return status;
+        }
+
+        if (tile == 'X') {
+            if (collectedRelics == requiredRelics) {
+                status = "VICTORY";
+            } else {
+                status = "ABANDONED";
+            }
+            return status;
+        }
+
+        return "MOVED";
     }
-    
 }
