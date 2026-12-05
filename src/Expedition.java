@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class Expedition {
     private char[][] map = new char[0][0];
 
@@ -13,5 +15,79 @@ public class Expedition {
 
     private String status = "NOT YET";
 
+    public boolean startNewGame(int rows, int cols) {
+        // Validate dimensions before changing the current game.
+        if (rows < 5 || rows > 12 || cols < 5 || cols > 12) {
+            return false;
+        }
 
+        map = new char[rows][cols];
+
+        // Fill the map with empty tiles.
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                map[r][c] = '.';
+            }
+        }
+
+        map[0][0] = 'S';
+
+        Random random = new Random(System.currentTimeMillis());
+
+        char[] tiles = {
+                'X', 'R', 'R', 'R', 'H', 'H', 'H', 'C'
+        };
+
+        // Place each special tile in a different empty cell.
+        for (int i = 0; i < tiles.length; i++) {
+            int randomRow;
+            int randomColumn;
+
+            do {
+                randomRow = random.nextInt(rows);
+                randomColumn = random.nextInt(cols);
+            } while (map[randomRow][randomColumn] != '.');
+
+            map[randomRow][randomColumn] = tiles[i];
+        }
+
+        // Reset the player and game state.
+        row = 0;
+        column = 0;
+
+        maxEnergy = 4 * rows * cols;
+        energy = maxEnergy;
+
+        collectedRelics = 0;
+        requiredRelics = 3;
+        moves = 0;
+        status = "ACTIVE";
+
+        return true;
     }
+    public String renderMap() {
+        StringBuilder output = new StringBuilder();
+
+        for (int r = 0; r < map.length; r++) {
+            if (r > 0) {
+                output.append('\n');
+            }
+
+            for (int c = 0; c < map[r].length; c++) {
+                if (c > 0) {
+                    output.append(' ');
+                }
+
+                // Display the player without changing the map.
+                if (r == row && c == column) {
+                    output.append('@');
+                } else {
+                    output.append(map[r][c]);
+                }
+            }
+        }
+
+        return output.toString();
+    }
+    
+}

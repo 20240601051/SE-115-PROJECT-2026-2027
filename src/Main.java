@@ -14,7 +14,10 @@ public class Main {
             String choice = sc.nextLine();
 
             if (choice.equals("1")) {
-                System.out.println("New game selected.");
+                Expedition game = new Expedition();
+                game.startNewGame(5, 7);
+                System.out.println(game.renderMap());
+
             } else if (choice.equals("2")) {
                 System.out.println("Exit selected. Good game!");
                 break;
