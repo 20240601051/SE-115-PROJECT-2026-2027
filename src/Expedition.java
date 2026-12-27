@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Random;
 
 public class Expedition {
@@ -13,7 +14,7 @@ public class Expedition {
     private int requiredRelics = 0;
     private int moves = 0;
 
-    private String status = "NOT YET";
+    private String status = "NOT_STARTED";
 
     public boolean startNewGame(int rows, int cols) {
         // Validate dimensions before changing the current game.
@@ -157,6 +158,9 @@ public class Expedition {
 
         return "MOVED";
     }
+    public String getStatus() {
+        return status;
+    }
     public int getEnergy() {
         return energy;
     }
@@ -172,5 +176,27 @@ public class Expedition {
         }
 
         return copy;
+    }
+    public String execute(String command) {
+        if (command == null) {
+            return "INVALID_COMMAND";
+        }
+
+        String normalized = command.strip().toUpperCase(Locale.ROOT);
+
+        return switch (normalized) {
+            case "U", "D", "L", "R" -> move(normalized);
+            case "STATUS" -> status;
+            case "MAP" -> renderMap();
+            case "HELP" -> "U D L R status map help quit";
+            case "QUIT" -> {
+                if (!"ACTIVE".equals(status)) {
+                    yield "NOT_ACTIVE";
+                }
+                status = "ABANDONED";
+                yield "QUIT";
+            }
+            default -> "INVALID_COMMAND";
+        };
     }
 }

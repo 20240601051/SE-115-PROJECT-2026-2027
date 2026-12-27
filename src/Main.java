@@ -19,31 +19,31 @@ public class Main {
                 System.out.println("H = hazard, C = supply cache, @ = player.");
                 System.out.println(game.renderMap());
 
-                while (true) {
+                while ("ACTIVE".equals(game.getStatus())) {
                     System.out.println("Energy: " + game.getEnergy());
-                    System.out.print("Move (U/D/L/R): ");
+                    System.out.print("Command (U/D/L/R, status, map, help, quit): ");
 
                     if (!sc.hasNextLine()) {
                         return;
                     }
 
-                    String direction = sc.nextLine().trim();
-                    String result = game.move(direction);
+                    String result = game.execute(sc.nextLine());
 
-                    if (result.equals("BLOCKED")) {
-                        System.out.println("That move is outside the map.");
-                    } else if (result.equals("INVALID_COMMAND")) {
-                        System.out.println("Enter U, D, L or R.");
-                    } else {
-                        System.out.println(game.renderMap());
-
-                        if (!result.equals("MOVED")) {
-                            System.out.println("Outcome: " + result);
-                            System.out.println("Score: " + game.getScore());
-                            break;
-                        }
+                    switch (result) {
+                        case "MOVED" -> System.out.println(game.renderMap());
+                        case "BLOCKED" -> System.out.println("That move is outside the map.");
+                        case "INVALID_COMMAND" -> System.out.println("Invalid command. Type help.");
+                        case "VICTORY", "DEFEAT", "ABANDONED" ->
+                                System.out.println(game.renderMap());
+                        case "QUIT" -> System.out.println("You quit the expedition.");
+                        default -> System.out.println(result);
                     }
                 }
+
+                System.out.println("Outcome: " + game.getStatus());
+                System.out.println("Score: " + game.getScore());
+
+
 
             } else if (choice.equals("2")) {
                 System.out.println("Exit selected. Good game!");
