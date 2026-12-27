@@ -85,6 +85,7 @@ public class Expedition {
                     output.append(map[r][c]);
                 }
             }
+
         }
 
         return output.toString();
@@ -162,5 +163,14 @@ public class Expedition {
 
     public int getScore() {
         return 100 * collectedRelics + 5 * energy;
+    }
+    public char[][] getMap() {
+        char[][] copy = new char[map.length][];
+
+        for (int r = 0; r < map.length; r++) {
+            copy[r] = map[r].clone();
+        }
+
+        return copy;
     }
 }
