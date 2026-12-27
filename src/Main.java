@@ -1,5 +1,7 @@
-import java.sql.SQLOutput;
 import java.util.Scanner;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
@@ -42,9 +44,7 @@ public class Main {
 
                 System.out.println("Outcome: " + game.getStatus());
                 System.out.println("Score: " + game.getScore());
-
-
-
+                saveGameResult(sc, game);
             } else if (choice.equals("2")) {
                 System.out.println("Exit selected. Good game!");
                 break;
@@ -55,5 +55,44 @@ public class Main {
         }
         sc.close();
     }
+    private static void saveGameResult(Scanner sc, Expedition game) {
+        String name;
 
+        while (true) {
+            System.out.print("Player name: ");
+            if (!sc.hasNextLine()) {
+                return;
+            }
+
+            name = sc.nextLine();
+            if (ResultStore.isValidName(name)) {
+                break;
+            }
+
+            System.out.println("Use 1-20 letters, digits, underscores or hyphens.");
+        }
+
+        String resultsPath = "data/results.txt";
+        boolean saved;
+
+        try {
+            Files.createDirectories(Path.of("data"));
+            saved = ResultStore.appendResult(
+                    resultsPath, name, game.getScore(), game.getStatus());
+        } catch (IOException | SecurityException exception) {
+            saved = false;
+        }
+
+        if (!saved) {
+            System.out.println("Could not save the result.");
+        }
+
+        int highest = ResultStore.highestWinningScore(
+                ResultStore.loadRecords(resultsPath));
+        if (highest == -1) {
+            System.out.println("No winning record yet.");
+        } else {
+            System.out.println("Highest winning score: " + highest);
+        }
+    }
 }
