@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
+        Expedition game = new Expedition();
         while (true) {
             System.out.println("** Relic Expdition **");
             System.out.println("1. New Game");
@@ -14,7 +14,6 @@ public class Main {
             String choice = sc.nextLine();
 
             if (choice.equals("1")) {
-                Expedition game = new Expedition();
                 game.startNewGame(5, 7);
                 System.out.println("Collect 3 relics (R), then reach the exit (X).");
                 System.out.println("H = hazard, C = supply cache, @ = player.");
