@@ -161,6 +161,29 @@ public class Expedition {
     public String getStatus() {
         return status;
     }
+    public int getRow() {
+        return row;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
+    public int getMaxEnergy() {
+        return maxEnergy;
+    }
+
+    public int getCollectedRelics() {
+        return collectedRelics;
+    }
+
+    public int getRequiredRelics() {
+        return requiredRelics;
+    }
+
+    public int getMoves() {
+        return moves;
+    }
     public int getEnergy() {
         return energy;
     }

@@ -13,6 +13,9 @@ public class Main {
             System.out.println("2. Exit");
             System.out.print("Choice: ");
 
+            if (!sc.hasNextLine()) {
+                break;
+            }
             String choice = sc.nextLine();
 
             if (choice.equals("1")) {
